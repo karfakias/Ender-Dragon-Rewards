@@ -161,7 +161,7 @@ public final class RewardChecks {
             check(dispatcher.execute(root, source) == 1, "Root displays help");
             for (String command : List.of("reward egap chance 30", "reward swift_sneak chance 5",
                 "reward elytra chance 10", "reward dragon_head reset", "reward swift_sneak level 3",
-                "chest time 30", "chest delay 8", "chest spawn Player all", "reload")) {
+                "chest time 30", "chest delay 8", "reload")) {
                 var parsed = dispatcher.parse(root + " " + command, source);
                 check(!parsed.getReader().canRead() && parsed.getExceptions().isEmpty(), "Valid command: " + command);
             }
@@ -174,6 +174,9 @@ public final class RewardChecks {
             check(suggestions.getList().stream().anyMatch(s -> s.getText().equals("egap")), "Egap tab completion");
             check(suggestions.getList().stream().anyMatch(s -> s.getText().equals("swift_sneak")), "Swift Sneak tab completion");
         }
+        // Entity selector parsing needs a live server in 26.4, so verify the spawn tree structurally.
+        var spawnPlayer = dispatcher.getRoot().getChild("dragonrewards").getChild("chest").getChild("spawn").getChild("player");
+        check(spawnPlayer != null && spawnPlayer.getChild("all") != null, "Spawn all command is registered");
         check(dispatcher.execute("dr reward egap enabled false", source) == 1, "Toggle command executes");
         check(!DragonRewardsConfig.load(DragonRewardsMod.CONFIG_PATH).enableEgapDrops, "Command automatically saves");
         check(dispatcher.execute("dr reward swift_sneak level 2", source) == 1, "Book level command executes");

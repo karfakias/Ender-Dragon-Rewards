@@ -2,7 +2,7 @@
 
 Dragon Rewards is made for SMPs where the End is limited, world borders are used, or server owners want dragon fights to stay useful after the first kill.
 
-Version **26.3.0** targets **Minecraft Java 26.3**, with **Java 25**, **Fabric Loader 0.19.5+**, and **Fabric API 0.162.0+26.3 or newer for Minecraft 26.3**. Install the regular `dragonrewards-26.3.0.jar` on the server; players do not need this mod on their clients.
+Version **26.4.0** targets **Minecraft Java 26.4**, with **Java 25**, **Fabric Loader 0.20.1+**, and **Fabric API 0.169.4+26.4 or newer for Minecraft 26.4**. Install the regular `dragonrewards-26.4.0.jar` on the server; players do not need this mod on their clients.
 
 When the dragon dies, the mod independently rolls each enabled reward:
 
@@ -77,9 +77,9 @@ These are additions to the full config, not a replacement file. JSON chances use
 
 ## Building and verification
 
-Requires Java 25. Run `./gradlew build` (Windows: `./gradlew.bat build`). The build includes `rewardChecks`, which verifies fixed drop chances, existing pity behavior, config upgrades and persistence, command parsing and autosave, and enchanted-book serialization through pending spawns and reward chests. Complete saved-state checks also cover pity chances, processed dragon IDs, reward ownership and timers. The mod JAR is written to `build/libs/dragonrewards-26.3.0.jar`.
+Requires Java 25. Run `./gradlew build` (Windows: `./gradlew.bat build`). The build includes `rewardChecks`, which verifies fixed drop chances, existing pity behavior, config upgrades and persistence, command parsing and autosave, and enchanted-book serialization through pending spawns and reward chests. Complete saved-state checks also cover pity chances, processed dragon IDs, reward ownership and timers. The mod JAR is written to `build/libs/dragonrewards-26.4.0.jar`.
 
-The 26.3 port uses the updated permanent-invulnerability API for chest name markers and retains the existing config and reward-state format. Its build tooling follows the [Fabric 26.3 migration guidance](https://www.fabricmc.net/2026/09/15/263.html).
+The 26.4 port uses the Loom 1.19 and Gradle 9.8 build tooling from the [Fabric 26.4 release notes](https://fabricmc.net/2026/12/08/264.html) and retains the existing config and reward-state format. The reward checks verify chest spawn command structure without a live server, since Minecraft 26.4 entity selector parsing requires one.
 
 ## Publishing to Modrinth
 
